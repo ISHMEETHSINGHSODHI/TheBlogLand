@@ -1,0 +1,27 @@
+{% extends "blog/base.html" %}
+{% load static %}
+
+{% comment %} the blocks in extended templates can be overridden when the same name is gievn to the blocks of child file {% endcomment %}
+
+{% block content %}
+<div class="col-sm-10 ">
+    <h3 class='text-white my-5'>Login Page</h3>
+    {% comment %} {{form.as_p}}     {% endcomment %}
+
+    <form action="" method='post'>
+        {% csrf_token %}
+        {% for fm in form  %}
+        <div class="form-group">
+        {{fm.label_tag}}{{fm}}{{fm.errors|striptags}}
+        </div>
+        {% endfor %}
+        <input type="Submit" value='Submit' class='btn btn-primary'>
+
+        {%if form.non_fields_errors %}
+        {%for error in form.non_fields_errors %}
+        <p class="alert alert-danger my-3">{{error}}</p>
+        {%endfor%}
+        {% endif %}
+    </form>
+</div>
+{% endblock content %}

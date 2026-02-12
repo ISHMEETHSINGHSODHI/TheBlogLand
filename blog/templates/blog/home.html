@@ -1,0 +1,22 @@
+{% extends "blog/base.html" %}
+{% load static %}
+
+{% comment %} the blocks in extended templates can be overridden when the same name is gievn to the blocks of child file {% endcomment %}
+
+{% block content %}
+<div class="col-sm-12 bg-white">
+    <h3 class=' text-white my-5 bg-dark d-inline-block'>Articles to Help you Live Better Life</h3>
+    {% for post in posts %}
+    <div class="jumbotron jumbotron-fluid jumbo-color" style='background-color:#f5f5dc'>
+        <div class="container ">
+          <h1 class="display-4 fw-bold">{{post.title}}</h1>
+          
+          {% comment %} <h6>Posted By:{{request.user.username}}</h3> {% endcomment %}
+          <hr>
+          <p class="lead">{{post.desc|linebreaks}}
+          </p>
+        </div>
+      </div>
+    {% endfor %}
+</div>
+{% endblock content %}
